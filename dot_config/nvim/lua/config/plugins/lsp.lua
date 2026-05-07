@@ -14,6 +14,15 @@ return {
       "j-hui/fidget.nvim",
       opts = {},
     },
+    {
+    "rachartier/tiny-inline-diagnostic.nvim",
+    config = function()
+        require('tiny-inline-diagnostic').setup({
+          preset = "powerline",
+        })
+        vim.diagnostic.config({ virtual_text = false }) -- Disable default virtual text
+    end
+    },
   },
   config = function()
     local cmp = require('cmp')
@@ -124,15 +133,12 @@ return {
 
     vim.diagnostic.config({
       float = {
-        focusable = false,
+        focusable = true,
         style = "minimal",
         border = "rounded",
         source = true,
         header = "",
         prefix = "",
-      },
-      virtual_lines = {
-        current_line=true,
       },
     })
     local Lsp_Plugin = vim.api.nvim_create_augroup("Lsp_Plugin", {})
