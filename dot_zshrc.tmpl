@@ -81,7 +81,8 @@ setopt share_history
 bindkey -e
 
 # Load fzf
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+#[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+source <(fzf --zsh)
 
 {{ if eq .shell.zsh_prompt "pure" -}}
 # Change ~ color to green when shell nested in ranger
