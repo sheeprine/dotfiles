@@ -80,10 +80,6 @@ setopt share_history
 
 bindkey -e
 
-# Load fzf
-#[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
-source <(fzf --zsh)
-
 {{ if eq .shell.zsh_prompt "pure" -}}
 # Change ~ color to green when shell nested in ranger
 [ -n "$RANGER_LEVEL" ] && zstyle :prompt:pure:path color green
@@ -115,6 +111,10 @@ export CLOUDSDK_PYTHON="$(which python3)"
 export FZF_DEFAULT_COMMAND="fd --type f --strip-cwd-prefix --color=always"
 export FZF_DEFAULT_OPTS="--ansi"
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+
+# Load fzf
+#[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+source <(fzf --zsh)
 
 {{ end -}}
 # Lazy alias
