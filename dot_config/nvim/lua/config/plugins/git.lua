@@ -43,6 +43,8 @@ return {
     end
   },
   {
-    "mhinz/vim-signify",
+    "lewis6991/gitsigns.nvim",
+    event = { "BufReadPre", "BufNewFile" },
+    opts = {},
   }
 }
