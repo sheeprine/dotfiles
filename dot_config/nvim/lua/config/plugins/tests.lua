@@ -4,16 +4,13 @@ return {
     dependencies = {
       "nvim-neotest/nvim-nio",
       "nvim-lua/plenary.nvim",
-      "antoinemadec/FixCursorHold.nvim",
       "nvim-treesitter/nvim-treesitter",
       "nvim-neotest/neotest-python",
-    },
-    opts = {
-      output = {open_on_run=true},
     },
     config = function()
       local neotest = require("neotest")
       neotest.setup({
+        output = {open_on_run=true},
         adapters = {
           require("neotest-python") {
             dap = {justMyCode = false}
