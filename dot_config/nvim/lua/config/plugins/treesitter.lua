@@ -1,7 +1,8 @@
 -- nvim-treesitter `main` branch: no more `configs` module / `ensure_installed`
 -- opts. Parsers are installed explicitly and features are enabled per buffer.
 local parsers = {
-  "bash", "c", "cpp", "go", "json", "lua", "python", "regex", "rst", "rust",
+  "bash", "c", "cpp", "go", "json", "lua", "markdown", "markdown_inline",
+  "python", "regex", "rst", "rust",
   "toml", "yaml",
 }
 
