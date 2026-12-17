@@ -10,7 +10,7 @@ return {
   config = function()
     require("nvim-dap-virtual-text").setup()
     require('dap-view').setup()
-    local python_path = table.concat({ vim.fn.stdpath('data'),  'mason', 'packages', 'debugpy', 'venv', 'bin', 'python'}, '/'):gsub('//+', '/')
+    local python_path = vim.fs.joinpath(vim.fn.stdpath('data'), 'mason', 'packages', 'debugpy', 'venv', 'bin', 'python')
     require('dap-python').setup(python_path)
 
     local dap = require('dap')
@@ -29,14 +29,10 @@ return {
           end
         end
       end
-      api.nvim_set_keymap(
-        'n', 'K', '<Cmd>lua require("dap.ui.widgets").hover()<CR>', { silent = true })
-      api.nvim_set_keymap(
-        'n', '<Down>', '<Cmd>lua require("dap").step_over()<CR>', { silent = true })
-      api.nvim_set_keymap(
-        'n', '<Right>', '<Cmd>lua require("dap").step_into()<CR>', { silent = true })
-      api.nvim_set_keymap(
-        'n', '<Left>', '<Cmd>lua require("dap").step_out()<CR>', { silent = true })
+      vim.keymap.set('n', 'K', function() require("dap.ui.widgets").hover() end, { silent = true })
+      vim.keymap.set('n', '<Down>', function() require("dap").step_over() end, { silent = true })
+      vim.keymap.set('n', '<Right>', function() require("dap").step_into() end, { silent = true })
+      vim.keymap.set('n', '<Left>', function() require("dap").step_out() end, { silent = true })
     end
 
     dap.listeners.after['event_terminated']['me'] = function()
@@ -64,7 +60,7 @@ return {
   keys = {
     {"<leader>dt", function() require("dap").repl.toggle() end},
     {"<leader>dv", function() require("dap-view").toggle() end},
-    {"<leader>db", function() require('dap').toggle_breakpoint() end},
+    {"<leader>dB", function() require("dap").toggle_breakpoint() end},
     {"<leader>dc", function() require("dap").continue() end},
     {"<leader>dC", function() require("dap").run_to_cursor() end},
   },
