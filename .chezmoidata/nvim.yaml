@@ -5,6 +5,7 @@ nvim:
     - ripgrep
     - golang
     - neovim
+    - tree-sitter-cli
   prereqs_packages_darwin: []
   lsp_packages:
     - luarocks
