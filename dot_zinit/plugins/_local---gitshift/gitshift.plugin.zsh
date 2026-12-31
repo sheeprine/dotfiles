@@ -11,9 +11,9 @@ function gcsd() {
   if [[ $OSTYPE == darwin* ]]; then
     local shifted_date=$(date -v ${hour_shift}H)
   else
-    local shifted_date=$(date -d "{$hour_shift} hour")
+    local shifted_date=$(date -d "${hour_shift} hour")
   fi
   shift
-  GIT_COMMITTER_DATE="$shifted_date" git commit --date="$shifted_date" $@
+  GIT_COMMITTER_DATE="$shifted_date" git commit --date="$shifted_date" "$@"
 }
 compdef _git gcsd=git-commit
