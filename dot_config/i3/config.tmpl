@@ -226,6 +226,9 @@ bindsym XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
 {{ if .wm.remap_caps_as_escape -}}
 exec --no-startup-id "setxkbmap -option caps:escape"
 {{ end -}}
+# Lock the screen after 10 minutes idle and before suspend/hibernate
+exec --no-startup-id "xset s 600"
+exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
 exec --no-startup-id "autorandr -c"
 exec --no-startup-id "unclutter -root"
 exec_always --no-startup-id "feh --bg-scale --no-xinerama ~/.wallpaper"

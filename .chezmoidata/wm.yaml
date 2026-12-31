@@ -10,3 +10,4 @@ wm:
   additional_packages:
     - rofi
     - xdotool
+    - xss-lock
