@@ -27,6 +27,6 @@ logrotate() {
 }
 
 # Truncate log files too large
-for f in $(find "${NVIM_STATE}" -maxdepth 1 -iname "*log*" -size +1M); do
+find "${NVIM_STATE}" -maxdepth 1 -type f -iname "*log*" -size +1M | while IFS= read -r f; do
   logrotate "$f"
 done
