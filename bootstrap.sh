@@ -14,6 +14,6 @@ else
   elif [ "$(command -v apt)" ]; then
     sudo apt update && sudo apt install -y chezmoi
   elif [ "$(command -v pacman)" ]; then
-    sudo pacman -Sy && sudo pacman -S --noconfirm --needed chezmoi
+    sudo pacman -Syu --noconfirm --needed chezmoi
   fi
 fi
