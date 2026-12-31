@@ -1,0 +1,10 @@
+{{ if ne .chezmoi.os "darwin" -}}
+#!/bin/sh
+
+{{- $pkg := .wm.additional_packages }}
+{{- if not .wm.use_rofi }}
+  {{- $pkg = without $pkg "rofi" }}
+{{- end }}
+{{ $args := dict "chezmoi" .chezmoi "packages" $pkg -}}
+{{ template "install.tmpl" $args }}
+{{ end -}}
