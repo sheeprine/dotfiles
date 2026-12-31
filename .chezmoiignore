@@ -1,6 +1,4 @@
 bootstrap.sh
-check.sh
-deploy.sh
 README.md
 TODO.md
 {{ if ne .chezmoi.os "darwin" -}}
